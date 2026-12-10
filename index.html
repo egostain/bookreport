@@ -26,7 +26,7 @@ input,textarea,select{font:inherit;color:inherit}
 .top .grow{flex:1;min-width:0}
 .ib{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.16);font-size:20px;color:#fff}
 .ib:active{background:rgba(255,255,255,.3)}
-.mon{display:block;flex:none}
+.mon{display:block;flex:none;width:auto;object-fit:contain;-webkit-user-drag:none}
 .pad{padding:14px}
 .stat{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(40,60,100,.08)}
 .stat b{font-size:17px}
@@ -170,38 +170,11 @@ const fmtTime = t => { const d = new Date(t); return two(d.getHours()) + ':' + t
 const norm = s => String(s || '').toLowerCase().replace(/[\s·・\-_.,!?~:：'"“”‘’()\[\]（）]/g, '');
 const FMTS = ['BL', '웹툰', '게동', '영화', '기타'];
 
-/* ============ 캐릭터 (모니터머리) ============ */
+/* ============ 캐릭터 (수박) ============ */
+const MONS = { normal: 1, happy: 1, sleep: 1, sad: 1 };
 function mon(mood, size) {
-  const O = '#2c3b5e', B = '#b3c0d6', H = '#93a3bf', SC = '#3a4a6b', BK = '#31416f';
-  const limb = d => `<path d="${d}" fill="none" stroke="${O}" stroke-width="9" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${B}" stroke-width="5" stroke-linecap="round"/>`;
-  const wave = mood === 'happy';
-  // 얼굴 (머리 상단 y 기준)
-  const cy = wave ? 41 : 45, mx = wave ? 49 : 55, ch = wave ? 50 : 57, lx = wave ? 32 : 33, rx = wave ? 88 : 87;
-  const eyes = mood === 'happy'
-    ? `<path d="M38 ${cy}q6-8 12 0M70 ${cy}q6-8 12 0" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>`
-    : mood === 'sleep'
-      ? `<path d="M39 ${cy}q6 5 12 0M69 ${cy}q6 5 12 0" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>`
-      : `<circle cx="45" cy="${cy}" r="5.6" fill="#fff"/><circle cx="75" cy="${cy}" r="5.6" fill="#fff"/><circle cx="45.4" cy="${cy + .4}" r="2.5" fill="${O}"/><circle cx="75.4" cy="${cy + .4}" r="2.5" fill="${O}"/>`;
-  const mouth = mood === 'sad' ? `<path d="M54 ${mx + 4}q6-5 12 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>` : `<path d="M54 ${mx}q6 5 12 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`;
-  const face = `${eyes}${mouth}<circle cx="${lx}" cy="${ch}" r="4.6" fill="#e8574d"/><circle cx="${rx}" cy="${ch}" r="4.6" fill="#e8574d"/>`;
-  let g;
-  if (wave) {
-    g = `<ellipse cx="60" cy="116" rx="34" ry="3" fill="#7f8fae" opacity=".25"/>
-<path d="M60 14L63 6" stroke="${O}" stroke-width="2.6" stroke-linecap="round"/><circle cx="63.5" cy="5.5" r="4" fill="#9cabc4" stroke="${O}" stroke-width="2.4"/>
-${limb('M52 94L52 108')}${limb('M68 94L68 108')}<ellipse cx="50" cy="111" rx="7.5" ry="3.8" fill="${B}" stroke="${O}" stroke-width="2.4"/><ellipse cx="70" cy="111" rx="7.5" ry="3.8" fill="${B}" stroke="${O}" stroke-width="2.4"/>
-<rect x="44" y="66" width="32" height="32" rx="15" fill="${B}" stroke="${O}" stroke-width="2.6"/>
-${limb('M77 78Q87 85 84 95')}${limb('M43 78Q28 77 24 60')}
-<rect x="16" y="14" width="88" height="56" rx="16" fill="${H}" stroke="${O}" stroke-width="2.8"/><rect x="22" y="20" width="76" height="44" rx="10" fill="${SC}"/><path d="M28 27h14" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".3"/>${face}<rect x="55" y="66" width="10" height="2.4" rx="1.2" fill="${O}" opacity=".5"/>`;
-  } else {
-    g = `<ellipse cx="60" cy="117" rx="40" ry="3" fill="#7f8fae" opacity=".25"/>
-<path d="M60 14L62 6" stroke="${O}" stroke-width="2.6" stroke-linecap="round"/><circle cx="62.5" cy="5.5" r="4" fill="#9cabc4" stroke="${O}" stroke-width="2.4"/>
-${limb('M47 104L42 112')}${limb('M73 104L78 112')}
-<rect x="38" y="74" width="44" height="34" rx="17" fill="${B}" stroke="${O}" stroke-width="2.6"/>
-<path d="M40 89L59 94L78 89L78 107L59 112L40 107Z" fill="${BK}" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/><path d="M44 92L59 96L74 92L74 105L59 109L44 105Z" fill="#eef2f9"/><path d="M59 96V109" stroke="${O}" stroke-width="1.6"/>
-${limb('M40 84Q32 100 46 100')}${limb('M80 84Q88 100 74 100')}
-<rect x="10" y="13" width="100" height="64" rx="17" fill="${H}" stroke="${O}" stroke-width="2.8"/><rect x="17" y="20" width="86" height="50" rx="11" fill="${SC}"/><path d="M24 27h16" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".3"/>${face}`;
-  }
-  return `<svg class="mon" width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true">${g}</svg>`;
+  const m = MONS[mood] ? mood : 'normal';
+  return `<img class="mon" src="mon-${m}.png" height="${size}" alt="" draggable="false">`;
 }
 const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z';
 function starSvg(fill, on, off) { // fill 0 / .5 / 1
