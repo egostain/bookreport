@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>독후감 노트</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#4c6290">
+<meta name="theme-color" content="#3d8f5b">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="독후감노트">
 <style>
-:root{--blue:#4c6290;--blue2:#3a4d77;--bl:#e3e9f4;--bm:#d0daec;--bg:#e8ecf2;--card:#fff;--ink:#263042;--sub:#6b778a;--line:#d9e0ea;--gray:#aab4c4;--warn:#d6455d;--safe-b:env(safe-area-inset-bottom,0px)}
+:root{--blue:#3d8f5b;--blue2:#2d6b43;--bl:#e0f0e4;--bm:#cfe6d6;--bg:#f4f9f5;--card:#fff;--ink:#223228;--sub:#667a6c;--line:#d8e6dc;--gray:#a9b9ae;--warn:#d6455d;--safe-b:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:16px;line-height:1.5}
 body{min-height:100vh}
@@ -42,10 +42,10 @@ input,textarea,select{font:inherit;color:inherit}
 .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .chip.tag{background:var(--bl);border-color:var(--bl);color:var(--blue2)}
 .chip.tag.on{background:var(--blue);color:#fff}
-.chip.grp{background:#e9edf3;border-color:#e9edf3;color:#56627a;font-size:12.5px;padding:1px 9px}
+.chip.grp{background:#e9f1ec;border-color:#e9f1ec;color:#52695a;font-size:12.5px;padding:1px 9px}
 .sel{margin-left:auto;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:3px 8px;font-size:13.5px;color:var(--sub)}
 .card{background:var(--card);border-radius:16px;padding:13px 14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(40,60,100,.08);display:block;width:100%;text-align:left}
-.card:active{background:#f6f8fc}
+.card:active{background:#f1f8f3}
 .card .ct{display:flex;gap:8px;align-items:baseline}
 .card h3{margin:0;font-size:16.5px;flex:1;min-width:0;overflow-wrap:anywhere}
 .rt{color:var(--blue);font-weight:700;font-size:14px;white-space:nowrap}
@@ -90,14 +90,14 @@ textarea.in{min-height:46vh;line-height:1.7;resize:none;overflow:hidden}
 .det .ro svg{width:24px;height:24px}
 .note{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border-radius:14px;padding:14px;margin-top:12px;line-height:1.8;font-size:15.5px;box-shadow:0 1px 3px rgba(40,60,100,.06)}
 .links{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.links a{text-decoration:none;font-size:13px;background:#e9edf3;color:#44506a;border-radius:10px;padding:5px 10px}
+.links a{text-decoration:none;font-size:13px;background:#e9f1ec;color:#3f5a49;border-radius:10px;padding:5px 10px}
 .set h3{margin:20px 0 8px;font-size:14px;color:var(--sub)}
 .box{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 3px rgba(40,60,100,.06)}
 .box p{margin:0 0 8px;font-size:14px;color:#4a5568}
 .box .r2{display:flex;gap:8px;flex-wrap:wrap}
 .msg{font-size:13px;color:var(--sub);margin-top:6px;word-break:break-all}
 #toast{position:fixed;left:50%;bottom:calc(88px + var(--safe-b));transform:translateX(-50%);background:rgba(39,48,63,.94);color:#fff;border-radius:14px;padding:10px 16px;font-size:14.5px;z-index:50;display:none;align-items:center;gap:12px;max-width:90vw}
-#toast button{color:#9fc0ff;font-weight:800}
+#toast button{color:#a8e6bd;font-weight:800}
 .ov{position:fixed;inset:0;background:rgba(30,40,60,.5);z-index:60;display:grid;place-items:center;padding:20px}
 .dlg{background:#fff;border-radius:18px;padding:20px;max-width:340px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .dlg p{margin:0 0 16px;white-space:pre-wrap;line-height:1.6}
@@ -121,32 +121,34 @@ textarea.in{min-height:46vh;line-height:1.7;resize:none;overflow:hidden}
 @media (max-height:640px){.pad4 button{height:52px}.pad4{gap:8px}}
 
 /* --- v2 디자인 다듬기 --- */
-.top{background:linear-gradient(180deg,#52689a,#43587f);box-shadow:0 2px 12px rgba(58,77,119,.22)}
+.top{background:linear-gradient(180deg,#58b077,#3b8a58);box-shadow:0 2px 12px rgba(45,107,67,.22)}
 .top h1{font-weight:700;font-size:17px;letter-spacing:-.2px}
 .top .mon{margin:-2px 0 -4px}
 .ib{background:rgba(255,255,255,.14);border-radius:14px}
-.card,.stat,.box,.note{box-shadow:0 2px 10px rgba(50,70,110,.07);border:1px solid rgba(255,255,255,.9)}
+.card,.stat,.box,.note{box-shadow:0 2px 10px rgba(40,90,60,.07);border:1px solid rgba(255,255,255,.9)}
 .card{border-radius:18px;padding:14px 15px}
 .card h3{font-weight:700;font-size:16px}
 .stat{border-radius:18px}
-.search input{background:#f5f7fb;border-color:#d6dde9;border-radius:15px}
+.search input{background:#f6faf7;border-color:#d3e3d8;border-radius:15px}
 .search input:focus{background:#fff}
-.chip{background:#f7f9fc}
+.chip{background:#f8fbf9}
 .chip.on{background:var(--blue);color:#fff}
-.tg{background:#e1e8f3;color:#4a5f85;border:0;border-radius:9px;padding:1px 8px}
+.tg{background:#dcefe2;color:#2d6b43;border:0;border-radius:9px;padding:1px 8px}
 button.tg{font-size:12.5px}
-.chip.tag{background:#e1e8f3;border-color:#e1e8f3;color:#4a5f85}
+.chip.tag{background:#dcefe2;border-color:#dcefe2;color:#2d6b43}
 .chip.tag.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.fab{background:linear-gradient(180deg,#566d9d,#46598a);box-shadow:0 8px 18px rgba(58,77,119,.38)}
+.fab{background:linear-gradient(180deg,#4aa56b,#37834f);box-shadow:0 8px 18px rgba(45,107,67,.34)}
 .btn.pri{background:var(--blue)}
-#lock,#cover{background:linear-gradient(180deg,#eaeff9 0%,#cfd9ee 55%,#b7c5e2 100%)}
-#lock>.mon,#cover>.mon{height:min(150px,22vh);width:auto;margin-bottom:6px;filter:drop-shadow(0 6px 8px rgba(58,77,119,.18))}
+#lock,#cover{background:linear-gradient(180deg,#ffffff 0%,#e6f4ea 55%,#cde8d6 100%)}
+#lock>.mon,#cover>.mon{height:min(150px,22vh);width:auto;margin-bottom:6px;filter:drop-shadow(0 6px 8px rgba(45,107,67,.18))}
 #lock h2{font-size:19px;font-weight:800;margin:10px 0 2px}
 .pad4{grid-template-columns:repeat(3,84px);gap:12px 14px}
-.pad4 button{height:60px;border-radius:50%/50%;font-size:23px;font-weight:600;box-shadow:0 2px 8px rgba(58,77,119,.13)}
-.dots i{border-color:#5a6f9c}
-.dots i.on{background:#5a6f9c}
+.pad4 button{height:60px;border-radius:50%/50%;font-size:23px;font-weight:600;box-shadow:0 2px 8px rgba(45,107,67,.14)}
+.dots i{border-color:#3d8f5b}
+.dots i.on{background:#3d8f5b}
 .empty .mon{height:120px;width:auto}
+body[data-s="write"],body[data-s="write"] #app{background:#fff}
+body[data-s="write"] .sec{background:#fff}
 </style>
 </head>
 <body>
@@ -178,9 +180,9 @@ function mon(mood, size) {
 }
 const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z';
 function starSvg(fill, on, off) { // fill 0 / .5 / 1
-  const g = `<svg viewBox="0 0 24 24"><path d="${STAR}" fill="${off || '#d3dae6'}"/>`;
+  const g = `<svg viewBox="0 0 24 24"><path d="${STAR}" fill="${off || '#d6e3da'}"/>`;
   if (fill <= 0) return g + '</svg>';
-  return g + `<path d="${STAR}" fill="${on || '#4c6290'}" ${fill < 1 ? 'style="clip-path:inset(0 50% 0 0)"' : ''}/></svg>`;
+  return g + `<path d="${STAR}" fill="${on || '#3d8f5b'}" ${fill < 1 ? 'style="clip-path:inset(0 50% 0 0)"' : ''}/></svg>`;
 }
 
 /* ============ 상태 ============ */
@@ -242,6 +244,7 @@ window.addEventListener('popstate', e => {
 /* ============ 렌더 ============ */
 function render() {
   const a = $('#app');
+  document.body.dataset.s = S.s;
   if (S.s === 'home') a.innerHTML = homeHTML(), bindHome();
   else if (S.s === 'view') { const e = byId(S.id); if (!e) { S = { s: 'home' }; return render(); } a.innerHTML = viewHTML(e); bindView(e); }
   else if (S.s === 'write') { writeInit(); a.innerHTML = writeHTML(); bindWrite(); }

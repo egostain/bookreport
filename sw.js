@@ -1,4 +1,4 @@
-const V = 'bookreport-v4';
+const V = 'bookreport-v5';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './mon-normal.png', './mon-happy.png', './mon-sleep.png', './mon-sad.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('bookreport-') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
